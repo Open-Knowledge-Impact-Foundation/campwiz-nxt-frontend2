@@ -5,7 +5,7 @@ import utc from "dayjs/plugin/utc";
 import dayjs from "dayjs";
 // import UserInput from "../../components/user/UserInput";
 import Checkbox from "@mui/material/Checkbox";
-import { t, type TFunction } from "i18next";
+import { type TFunction } from "i18next";
 
 dayjs.extend(utc) ;
 
@@ -67,7 +67,7 @@ const CampaignEdit = ({
           )}
           sx={{ width: { xs: "100%", sm: "40%" }, mb: 1 }}
           value={campaign.language}
-          onChange={(e, value) => dispatch({ language: value as string })}
+          onChange={(_, value) => dispatch({ language: value as string })}
           disabled={loading || disabled}
         />
 
