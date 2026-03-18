@@ -8,15 +8,18 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "translate": "node translate.mjs"
+    "translate": "node translate.mjs",
+    "dev": "vite"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@lottiefiles/dotlottie-react": "^0.17.12",
     "@mui/icons-material": "^7.3.7",
-    "@mui/material": "^7.3.7",
+    "@mui/material": "^7.3.9",
+    "@mui/x-date-pickers": "^7.29.4",
     "@tailwindcss/postcss": "^4.1.18",
+    "dayjs": "^1.11.20",
     "i18next": "^25.7.4",
     "i18next-browser-languagedetector": "^7.0.1",
     "js-cookie": "^3.0.5",
