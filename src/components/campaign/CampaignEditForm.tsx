@@ -7,9 +7,9 @@ import dayjs from "dayjs";
 import { type ActionDispatch } from "react";
 import UserInput from "../user/UserInput";
 import CheckBox from '@mui/material/Checkbox';
-import { t, type TFunction } from "i18next";
+import { type TFunction } from "i18next";
 dayjs.extend(utc);
-const CampaignEditForm = ({ dispatch, loading, disabled = false, disableOnPrivate = false, ...campaign }: CampaignCreate & { dispatch: ActionDispatch<[Partial<CampaignCreate>]>, loading: boolean, disabled?: boolean, disableOnPrivate?: boolean, t: TFunction }) => {
+const CampaignEditForm = ({ dispatch, loading, disabled = false, disableOnPrivate = false, t ,...campaign }: CampaignCreate & { dispatch: ActionDispatch<[Partial<CampaignCreate>]>, loading: boolean, disabled?: boolean, disableOnPrivate?: boolean, t: TFunction }) => {
     return (
         <LocalizationProvider dateAdapter={AdapterDayjs}>
             <TextField
