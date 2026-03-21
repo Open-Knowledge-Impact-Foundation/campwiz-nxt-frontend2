@@ -83,12 +83,12 @@ const CampaignEditForm = ({ dispatch, loading, disabled = false, disableOnPrivat
             <FormControlLabel
                 control={
                     <CheckBox
-                        value={campaign.isPublic}
+                        checked={campaign.isPublic}
                         onChange={(e) => dispatch({ isPublic: e.target.checked })}
                         disabled={loading || disabled}
                     />
                 }
-                disabled={disableOnPrivate && !initialCampaignCreate.isPublic}
+                disabled={disableOnPrivate && !campaign.isPublic}
                 sx={{ my: 2 }}
                 label={
                     <Typography variant="body1" color="textSecondary">
