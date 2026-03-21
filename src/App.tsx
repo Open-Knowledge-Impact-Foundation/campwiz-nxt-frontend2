@@ -1,6 +1,6 @@
 
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes , Outlet} from 'react-router-dom'
 import './App.css'
 import SessionProvider from './providers/SessionProvider'
 import LoginPage from './pages/user/Login'
@@ -11,12 +11,15 @@ import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
 import theme from './theme'
 import GlobalLoadingPage from './components/GlobalLoadingPage'
 
+
 const PrivacyPolicy = lazy(() => import('./pages/policy/Privacy'))
 const TermsOfService = lazy(() => import('./pages/policy/Terms'))
+
+const CampaignEdit = lazy(() => import('./pages/campaign/CampaignEdit'))
 const PrivateRoute = () => {
   return (
     <SessionProvider>
-      <h1>Welcome to the App!</h1>
+      <Outlet />
     </SessionProvider>
   )
 }
@@ -34,7 +37,11 @@ function App() {
             <Route path="/user/callback/write" element={<CallbackWritePage />} />
             <Route path="/policy/privacy" element={<PrivacyPolicy />} />
             <Route path="/policy/terms" element={<TermsOfService />} />
-            <Route path="/*" element={<PrivateRoute />} />
+            
+            <Route path="/*" element={<PrivateRoute />} >
+              <Route path="campaign/:id/edit" element={<CampaignEdit />} />
+            </Route>
+            
           </Routes>
         </Suspense>
       </BrowserRouter>
