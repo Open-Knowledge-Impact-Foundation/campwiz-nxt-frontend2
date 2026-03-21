@@ -28,11 +28,11 @@ const CampaignEditForm = ({ dispatch, loading, disabled = false, disableOnPrivat
                     renderInput={(params) => <TextField {...params} label={t('campaign.wikiProject')} variant="outlined" />}
                     sx={{ width: { xs: '100%', sm: '40%' }, mb: 1 }}
                     value={campaign.language}
-                    onChange={(e, value) => dispatch({ language: value as string })}
+                    onChange={(e, value) => {if (value !== null) dispatch({ language: value as string })}}
                     disabled={loading || disabled}
                 />
                 <DatePicker
-                    onChange={(date) => dispatch({ startDate: date?.toISOString() })}
+                    onChange={(date) => {if(date !== null) dispatch({ startDate: date?.toISOString() })}}
                     value={dayjs(campaign.startDate)}
                     sx={{ width: { xs: '100%', sm: '27%' }, mb: 1 }}
                     label={t('campaign.startDate')}
@@ -41,7 +41,7 @@ const CampaignEditForm = ({ dispatch, loading, disabled = false, disableOnPrivat
 
                 />
                 <DatePicker
-                    onChange={(date) => dispatch({ endDate: date?.toISOString() })}
+                    onChange={(date) => {if (date !== null) dispatch({ endDate: date?.toISOString() })}}
                     value={dayjs(campaign.endDate)}
                     sx={{ width: { xs: '100%', sm: '27%' }, mb: 1 }}
                     label={t('campaign.endDate')}
