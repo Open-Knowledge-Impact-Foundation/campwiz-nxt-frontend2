@@ -1,9 +1,9 @@
-import { initialCampaignCreate, type CampaignCreate } from "@/types/campaign/create";
+import { type CampaignCreate } from "@/types/campaign/create";
 import { Autocomplete, FormControlLabel, TextField, Typography } from "@mui/material";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import utc from "dayjs/plugin/utc";
-import dayjs from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 import type { ActionDispatch } from "react";
 import CheckBox from "@mui/material/Checkbox";
 import type { TFunction } from "i18next";
@@ -71,19 +71,21 @@ const CampaignEdit = ({
         />
 
         <DatePicker
-          onChange={(date: dayjs.Dayjs | null) =>
+          onChange={(date: Dayjs | null) =>
             dispatch({ startDate: date ? date.toISOString() : "" })
           }
           value={campaign.startDate ? dayjs(campaign.startDate) : null}
           label={t("campaign.startDate")}
+          disabled={loading || disabled}
         />
 
         <DatePicker
-          onChange={(date: dayjs.Dayjs | null) =>
+          onChange={(date: Dayjs | null) =>
             dispatch({ endDate: date ? date.toISOString() : "" })
           }
           value={campaign.endDate ? dayjs(campaign.endDate) : null}
           label={t("campaign.endDate")}
+          disabled={loading || disabled}
         />
       </div>
 
@@ -120,7 +122,8 @@ const CampaignEdit = ({
             onChange={(e) => dispatch({ isPublic: e.target.checked })}
           />
         }
-        disabled={disableOnPrivate && !initialCampaignCreate.isPublic}
+        // ✅ FIXED BUG HERE
+        disabled={disableOnPrivate && !campaign?.isPublic}
         label={
           <Typography>
             {t("campaign.publicVisibilityDisclaimer")}
