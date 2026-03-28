@@ -1,6 +1,6 @@
 import CampaignEdit from "./pages/campaign/CampaignEdit";
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
 import "./App.css";
 import SessionProvider from "./providers/SessionProvider";
 import LoginPage from "./pages/user/Login";
@@ -17,7 +17,7 @@ const TermsOfService = lazy(() => import("./pages/policy/Terms"));
 const PrivateRoute = () => {
   return (
     <SessionProvider>
-      <h1>Welcome to the App!</h1>
+      <Outlet />
     </SessionProvider>
   );
 };
@@ -30,13 +30,17 @@ function App() {
       <BrowserRouter>
         <Suspense fallback={<GlobalLoadingPage />}>
           <Routes>
+            {/* Public routes */}
             <Route path="/user/login" element={<LoginPage />} />
             <Route path="/user/callback" element={<CallbackPage />} />
             <Route path="/user/callback/write" element={<CallbackWritePage />} />
             <Route path="/policy/privacy" element={<PrivacyPolicy />} />
             <Route path="/policy/terms" element={<TermsOfService />} />
-            <Route path="/campaign/edit" element={<CampaignEdit />} />
-            <Route path="/*" element={<PrivateRoute />} />
+
+            {/* Protected routes */}
+            <Route element={<PrivateRoute />}>
+              <Route path="/campaign/edit" element={<CampaignEdit />} />
+            </Route>
           </Routes>
         </Suspense>
       </BrowserRouter>
