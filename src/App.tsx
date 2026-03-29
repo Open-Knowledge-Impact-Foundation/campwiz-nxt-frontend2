@@ -30,14 +30,12 @@ function App() {
       <BrowserRouter>
         <Suspense fallback={<GlobalLoadingPage />}>
           <Routes>
-            {/* Public routes */}
             <Route path="/user/login" element={<LoginPage />} />
             <Route path="/user/callback" element={<CallbackPage />} />
             <Route path="/user/callback/write" element={<CallbackWritePage />} />
             <Route path="/policy/privacy" element={<PrivacyPolicy />} />
             <Route path="/policy/terms" element={<TermsOfService />} />
 
-            {/* Protected routes */}
             <Route element={<PrivateRoute />}>
               <Route path="/campaign/edit" element={<CampaignEdit />} />
             </Route>
