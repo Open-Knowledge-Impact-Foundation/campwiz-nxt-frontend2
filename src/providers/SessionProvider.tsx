@@ -1,3 +1,4 @@
+import { Alert, Button, Stack } from "@mui/material";
 import { useEffect, useState } from "react";
 import type { Session } from "../types/session";
 import sessionContext from "../contexts/SessionContext";
@@ -7,8 +8,17 @@ const SessionLoading = () => {
     return <div>Loading who are you...</div>;
 }
 const SessionError = ({ error }: { error: Error }) => {
-    return <div>Error loading session: {error.message}</div>;
-}
+    return (
+        <Stack spacing={2} sx={{ p: 2, maxWidth: 600, margin: "2rem auto" }}>
+            <Alert severity="error">
+                Error loading session: {error.message}
+            </Alert>
+            <Button variant="contained" onClick={() => window.location.reload()}>
+                Retry
+            </Button>
+        </Stack>
+    );
+};
 const SessionProvider = ({ children }: { children: React.ReactNode }) => {
     const [sessionLoading, setSessionLoading] = useState(true);
     const [session, setSession] = useState<Session | null>(null);
