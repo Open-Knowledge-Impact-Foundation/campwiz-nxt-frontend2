@@ -14,8 +14,6 @@ import { useNavigate } from "react-router-dom";
 interface RedirectResponse {
     redirect: string;
 }
-// Mock function - replace with actual implementation
-
 
 const LoginComponent = ({ }: { isMobile: boolean }) => {
     const searchParams = new URLSearchParams(window.location.search);
@@ -26,26 +24,31 @@ const LoginComponent = ({ }: { isMobile: boolean }) => {
     const { t } = useTranslation();
     const theme = useTheme();
     const navigate = useNavigate();
+
     const loginInitiateActionClient = useCallback(async () => {
         setError(null);
         setClicked(true);
         try {
             const qs = `?next=${next || '/'}`
             console.log('Fetching login initiation from:', pathName + qs);
+
             const res = await fetchAPIFromBackendSingleWithErrorHandling<RedirectResponse>(pathName + qs, {
                 cache: 'no-cache',
                 credentials: 'include',
                 redirect: 'manual',
             });
+
             if ('detail' in res) {
                 throw new Error(res.detail);
             }
+
             const redirectResponse = res.data as RedirectResponse;
-            console.log('Redirect response:', redirectResponse);
             const location = redirectResponse.redirect;
+
             if (!location) {
                 throw new Error('No redirect URI provided');
             }
+
             navigate(location);
         } catch (e) {
             setError(e as Error);
@@ -53,9 +56,7 @@ const LoginComponent = ({ }: { isMobile: boolean }) => {
             setClicked(false);
         }
     }, [navigate, next, pathName]);
-    // const bgColor = theme.palette.mode === 'dark'
-    //     ? isMobile ? 'rgba(18, 18, 18, 0.98)' : 'rgba(18, 18, 18, 0.95)'
-    //     : isMobile ? 'rgba(255, 255, 255, 0.98)' : 'rgba(255, 255, 255, 0.95)';
+
     return (
         <Paper sx={{
             padding: 2,
@@ -67,7 +68,6 @@ const LoginComponent = ({ }: { isMobile: boolean }) => {
             right: 0,
             left: { xs: 0 },
             zIndex: 2,
-            // backgroundColor: bgColor,
             backdropFilter: 'blur(10px)',
             boxShadow: theme.palette.mode === 'dark'
                 ? '0 8px 32px rgba(0, 0, 0, 0.4)'
@@ -83,12 +83,24 @@ const LoginComponent = ({ }: { isMobile: boolean }) => {
             boxSizing: 'border-box',
             overflowY: 'auto',
         }}>
+
             <img src='/logo.svg' alt="Logo" width={100} height={100} style={{ margin: 'auto', display: 'block' }} />
+
             <LottieWrapper src='/lottie/login-required.lottie' loop={true} />
+
             <Typography variant="h5" sx={{ mb: 2 }}>
                 {t('login.title')}
             </Typography>
-            {error && <Typography variant="body1" color="error" sx={{ mb: 1 }}>{t(error.message)}</Typography>}
+
+            {/* ✅ FIXED ERROR UI */}
+            {error && (
+                <div className="bg-red-100 text-red-700 p-3 rounded-md text-sm mb-2">
+                    ⚠️ {error.message.includes("500")
+                        ? "Server error. Please try again later."
+                        : error.message}
+                </div>
+            )}
+
             <Typography variant="body1" sx={{ mb: 2 }}>
                 <Trans
                     i18nKey={'settings.helpTranslation'}
@@ -102,22 +114,14 @@ const LoginComponent = ({ }: { isMobile: boolean }) => {
                                 ? theme.palette.primary.light
                                 : theme.palette.primary.main,
                         }}
-                        className="translation-link"
                         target="_blank"
                         rel="noopener noreferrer"
-                        onMouseEnter={(e) => {
-                            e.currentTarget.style.textDecoration = 'underline';
-                            e.currentTarget.style.color = theme.palette.primary.light;
-                        }}
-                        onMouseLeave={(e) => {
-                            e.currentTarget.style.textDecoration = 'none';
-                            e.currentTarget.style.color = theme.palette.mode === 'dark'
-                                ? theme.palette.primary.light
-                                : theme.palette.primary.main;
-                        }}>{t('settings.translatewiki')}
+                    >
+                        {t('settings.translatewiki')}
                     </a>]}
                 />
             </Typography>
+
             <Button
                 onClick={loginInitiateActionClient}
                 variant="contained"
@@ -133,64 +137,32 @@ const LoginComponent = ({ }: { isMobile: boolean }) => {
                 startIcon={<WikipediaIcon />}
                 endIcon={!clicked && <ArrowForward />}
             >
-                {t('login.loginWithWikimedia')}
-                {clicked && <CircularProgress size={24} sx={{ ml: 1 }} />}
+              {clicked ? "Redirecting..." : t('login.loginWithWikimedia')}
+{clicked && <CircularProgress size={20} sx={{ ml: 1 }} />}
             </Button>
+
             <Typography variant="body1" sx={{ mt: 2 }}>
                 <Trans
                     i18nKey={'login.loginDisclaimer'}
                     t={t}
                     components={[
-                        <a
-                            key="terms"
-                            href="/policy/terms"
-                            style={{
-                                textDecoration: 'none',
-                                color: theme.palette.mode === 'dark'
-                                    ? theme.palette.primary.light
-                                    : theme.palette.primary.main,
-                            }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.textDecoration = 'underline';
-                                e.currentTarget.style.color = theme.palette.primary.light;
-                            }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.textDecoration = 'none';
-                                e.currentTarget.style.color = theme.palette.mode === 'dark'
-                                    ? theme.palette.primary.light
-                                    : theme.palette.primary.main;
-                            }}
-                        >Terms of Service</a>,
-                        <a
-                            key="privacy"
-                            href="/policy/privacy"
-                            style={{
-                                textDecoration: 'none',
-                                color: theme.palette.mode === 'dark'
-                                    ? theme.palette.primary.light
-                                    : theme.palette.primary.main,
-                            }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.textDecoration = 'underline';
-                                e.currentTarget.style.color = theme.palette.primary.light;
-                            }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.textDecoration = 'none';
-                                e.currentTarget.style.color = theme.palette.mode === 'dark'
-                                    ? theme.palette.primary.light
-                                    : theme.palette.primary.main;
-                            }}
-                        >Privacy Policy</a>
+                        <a key="terms" href="/policy/terms">Terms of Service</a>,
+                        <a key="privacy" href="/policy/privacy">Privacy Policy</a>
                     ]}
                 />
             </Typography>
-            {next && <><Typography variant="body2" sx={{ mt: 2 }}>
-                {t('login.afterLoginRedirect')}
-            </Typography>
-                <Typography variant="body2" sx={{ mt: 2 }}>
-                    {next}
-                </Typography>
-            </>}
+
+            {next && (
+                <>
+                    <Typography variant="body2" sx={{ mt: 2 }}>
+                        {t('login.afterLoginRedirect')}
+                    </Typography>
+                    <Typography variant="body2" sx={{ mt: 2 }}>
+                        {next}
+                    </Typography>
+                </>
+            )}
+
         </Paper>
     )
 }
@@ -219,19 +191,6 @@ const LoginPage = () => {
             m: 0,
             border: 0,
             filter: theme.palette.mode === 'dark' ? 'brightness(0.7)' : 'none',
-            '&::before': {
-                content: '""',
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                backgroundColor: theme.palette.mode === 'dark'
-                    ? 'rgba(0, 0, 0, 0.4)'
-                    : 'transparent',
-                pointerEvents: 'none',
-                zIndex: 1,
-            }
         }}>
             <LoginComponent isMobile={isMobile} />
         </Paper>
