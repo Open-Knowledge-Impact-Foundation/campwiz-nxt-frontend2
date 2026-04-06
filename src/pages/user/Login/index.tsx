@@ -137,8 +137,8 @@ const LoginComponent = ({ }: { isMobile: boolean }) => {
                 startIcon={<WikipediaIcon />}
                 endIcon={!clicked && <ArrowForward />}
             >
-                {t('login.loginWithWikimedia')}
-                {clicked && <CircularProgress size={24} sx={{ ml: 1 }} />}
+              {clicked ? "Redirecting..." : t('login.loginWithWikimedia')}
+{clicked && <CircularProgress size={20} sx={{ ml: 1 }} />}
             </Button>
 
             <Typography variant="body1" sx={{ mt: 2 }}>
