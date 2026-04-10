@@ -1,4 +1,4 @@
-
+import CampaignEdit from "./pages/campaign/CampaignEdit";
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './App.css'
@@ -29,6 +29,7 @@ function App() {
       <BrowserRouter>
         <Suspense fallback={<GlobalLoadingPage />}>
           <Routes>
+            <Route path="/" element={<CampaignEdit />} />
             <Route path="/user/login" element={<LoginPage />} />
             <Route path="/user/callback" element={<CallbackPage />} />
             <Route path="/user/callback/write" element={<CallbackWritePage />} />
