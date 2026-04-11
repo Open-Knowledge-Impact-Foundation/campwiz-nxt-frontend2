@@ -3,8 +3,23 @@ import type { Session } from "../types/session";
 import sessionContext from "../contexts/SessionContext";
 import { Navigate } from "react-router-dom";
 import { fetchAPIFromBackendSingleWithErrorHandling } from "@/api";
+import { Box, CircularProgress, Typography } from "@mui/material";
 const SessionLoading = () => {
-    return <div>Loading who are you...</div>;
+    return (
+        <Box
+            display="flex"
+            flexDirection="column"
+            alignItems="center"
+            justifyContent="center"
+            height="100vh"
+            gap={2}
+        >
+            <CircularProgress />
+            <Typography variant="h6">
+                Loading your session...
+            </Typography>
+        </Box>
+    );
 }
 const SessionError = ({ error }: { error: Error }) => {
     return <div>Error loading session: {error.message}</div>;
@@ -47,9 +62,15 @@ const SessionProvider = ({ children }: { children: React.ReactNode }) => {
         return <SessionError error={sessionError} />;
     }
     return (
-        <sessionContext.Provider value={session}>
-            {children}
-        </sessionContext.Provider>
-    )
+    <sessionContext.Provider value={session}>
+        {sessionLoading ? (
+            <div>Loading...</div>
+        ) : sessionError ? (
+            <div>Something went wrong</div>
+        ) : (
+            children
+        )}
+    </sessionContext.Provider>
+)
 }
 export default SessionProvider;
